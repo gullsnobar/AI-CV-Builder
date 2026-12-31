@@ -15,6 +15,7 @@ class FakeLLMClient:
     """
 
     def __init__(self, replies: Iterable[str]) -> None:
+        """Store the JSON replies to return, first one first."""
         self._replies = list(replies)
 
     async def generate_structured(
@@ -24,6 +25,11 @@ class FakeLLMClient:
         untrusted_text: str,
         output_type: type[OutputT],
     ) -> OutputT:
+        """Validate and return the next scripted reply.
+
+        The prompt is ignored, so this client cannot show whether a prompt is good.
+        Raises LLMOutputError if the reply does not match `output_type`.
+        """
         if not self._replies:
             raise AssertionError("FakeLLMClient has no scripted replies left")
         reply = self._replies.pop(0)

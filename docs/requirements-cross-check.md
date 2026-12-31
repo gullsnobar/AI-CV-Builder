@@ -27,7 +27,7 @@ The brief wins in each case. "Phase" is when we must act.
 | D5 | Baseline uses **the same prompts** and all the tools (4G) | "Equivalent instructions" | Reuse the same prompt text; record any unavoidable change | 6 |
 | D6 | Interview efficiency includes **% of the fact sheet captured** (4G) | Counts only job-relevant facts | Report both figures | 6 |
 | D7 | Justify the **model used by each agent** (3) | One configurable model | One model is allowed, but give a reason for each agent in DESIGN.md | 1, 6 |
-| D8 | Prompts in separate, **versioned** files (3, 8) | A `prompts/` folder; versions not mentioned | Put a version in each prompt file name | 1-2 |
+| D8 | Prompts in separate, **versioned** files (3, 8) | A `prompts/` folder; versions not mentioned | Put a version in each prompt file name. **Started** in Lesson 1.2 | 1-2 |
 | D9 | **Agent diagram** in README with connections and every stop condition (3) | "Architecture and agent responsibilities/stop conditions" | Draw an actual diagram | 3 |
 | D10 | Descriptions and **example requests and responses for every endpoint** (4J) | "Document in Swagger" | Add examples to every route, including `/healthz` | 4 |
 | D11 | **No spelling errors** in the CV (4F) | Not mentioned | Add a spelling check or a rubric item | 4, 6 |
@@ -67,8 +67,8 @@ These are project choices, not instructor requirements. They matter if time runs
 | 4H | Input and output guardrails, each proven; private data never logged | 2, 4-6 | Not started |
 | 4K | Backend and frontend at a public URL until marking ends | 7 | Not started |
 | 4L | Traces, p50/p95 latency, tokens, cost and error rate by agent and path | 6 | Not started |
-| 6 | Notebooks, plus tests for routing, loop limits, planted fabrication and rendering | 1-4 | Notebook 1.1 written; the four required tests not started |
-| 7 | Public repository, `main`, feature branches, regular commits | 0 | **Not started: this folder is not a Git repository** |
+| 6 | Notebooks, plus tests for routing, loop limits, planted fabrication and rendering | 1-4 | Notebooks 1.1 and 1.2 written; the four required tests not started |
+| 7 | Public repository, `main`, feature branches, regular commits | 0 | Started: GitHub repository, `main` and feature branches exist; one feature branch merged |
 | 8 | Timeouts, retries, async calls, request logging, type hints, docstrings | All | Partly started |
 | 9 | Prompts, chat history, tools and settings disclosed | All | Started in AI_USAGE.md |
 | 10 | Samples, Swagger screenshots, evidence folder, by 5 January 2027 | 4-7 | Not started |
@@ -81,8 +81,11 @@ Checked on 31 December 2026 with Python 3.12.10:
 - A local server returned `200` and `{"status":"ok"}` from `/healthz`.
 - `pip check` found no broken packages.
 
+Follow-up during Lesson 1.2, also on 31 December 2026:
+
+- **Git:** now set up by the student.
+- **Docstrings:** added. A scan found no backend or test module, class or function without one.
+
 Still open:
 
-- **Git is not set up.** The student needs to create the repository and branches. Version control practice is graded.
-- **Some docstrings are missing:** `Settings`, `HealthResponse`, the two `FakeLLMClient` methods and the test functions.
 - **The student review of Phase 0** is still blank in [AI_USAGE.md](../AI_USAGE.md).

@@ -12,6 +12,8 @@ class LLMOutputError(Exception):
 
 
 class LLMClient(Protocol):
+    """What the rest of the app may ask a model client to do."""
+
     async def generate_structured(
         self,
         *,

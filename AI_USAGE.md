@@ -51,6 +51,29 @@ Do not make paid API calls without approval. Do not fabricate results. Do not im
 Stop after Lesson 1.1 for my review.
 ```
 
+### 31 December 2026: Phase 1, Lesson 1.2
+
+- **Tool:** Claude Code in VS Code
+- **Model:** Claude Opus 5.6 (`claude-opus-5-6`), plus one AI helper agent that read two public documentation pages
+- **AI-generated:** the Lesson 1.2 notebook, two prompt files, their loader and 8 test cases, missing docstrings, and documentation updates
+- **AI-run checks:** all 17 test cases, a docstring scan, and temporary copies of the notebook (exercises blank, solved and deliberately wrong). Expected outputs in the notebook were copied from a real run
+- **Model API calls made by the project:** none
+- **Student review:** not recorded yet
+
+Prompt:
+
+```text
+Read AGENTS.md, the original instructor brief, and the existing project files. Verify the Git branch and previous tests. Implement Lesson 1.2 only: Prompt Engineering and Prompt Design.
+
+Create notebooks/01_2_prompt_engineering.ipynb. Teach system and user prompts, zero-shot, one-shot and few-shot prompting, context grounding, prompt templates, prompt versioning, output constraints, prompt injection and prompt evaluation.
+
+Use synthetic job descriptions and CV information. Compare a basic prompt against a carefully engineered prompt on the same inputs. Start with FakeLLMClient for application-level exercises, but clearly explain that fake responses cannot measure prompt quality. Do not call a paid API without approval or invent evaluation results.
+
+Introduce reusable versioned prompt files, keeping business logic and prompts separate. Include practical exercises, expected outputs, explanations of every code cell, and at least five concept-check questions.
+
+Run available tests, address missing docstrings from Phase 0, update RESEARCH.md and AI_USAGE.md, and report actual results. Do not implement Lesson 1.3 or the complete LangGraph system yet. Stop for my review.
+```
+
 ## Student review record
 
 Complete this yourself after each phase.
@@ -59,3 +82,4 @@ Complete this yourself after each phase.
 |---|---|---|---|
 | 0 | | | |
 | 1, Lesson 1.1 | | | |
+| 1, Lesson 1.2 | | | |

@@ -1,3 +1,5 @@
+"""Tests for typed settings."""
+
 import pytest
 from pydantic import ValidationError
 
@@ -12,6 +14,7 @@ def clean_environment(monkeypatch):
 
 
 def test_defaults_need_no_env_file_or_api_key():
+    """A new developer can start without any configuration."""
     settings = Settings(_env_file=None)
 
     assert settings.llm_provider == "fake"
@@ -20,6 +23,7 @@ def test_defaults_need_no_env_file_or_api_key():
 
 
 def test_example_env_file_loads_and_has_no_api_key():
+    """The committed example is valid and contains no key."""
     settings = Settings(_env_file=REPO_ROOT / ".env.example")
 
     assert settings.llm_provider == "fake"
@@ -27,6 +31,7 @@ def test_example_env_file_loads_and_has_no_api_key():
 
 
 def test_api_key_is_hidden_when_settings_are_printed(monkeypatch):
+    """Printing settings must not reveal the key."""
     monkeypatch.setenv("LLM_API_KEY", "not-a-real-key")
     settings = Settings(_env_file=None)
 
@@ -35,6 +40,7 @@ def test_api_key_is_hidden_when_settings_are_printed(monkeypatch):
 
 
 def test_negative_rewrite_limit_is_rejected(monkeypatch):
+    """An impossible limit stops the app at startup."""
     monkeypatch.setenv("MAX_REWRITES", "-1")
 
     with pytest.raises(ValidationError):
