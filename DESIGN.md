@@ -30,6 +30,26 @@ The settings and fake model client are tested, but no route uses them yet.
 | 14 | Python's built-in `string.Template` with `$name` blanks | Prompts contain JSON, whose `{ }` would clash with Python's usual format style | `str.format`: needs every brace doubled. Jinja2: more features than we need, and another package |
 | 15 | Stop if a template value is missing or unexpected | A typo is caught before a model is called | Leaving the blank in the prompt |
 | 16 | `jd_analyzer_v1` and `v2` are drafts until tested with a real model | No evidence yet shows that v2 is better | Choosing v2 because it looks better |
+| 17 | Contracts use strict types and reject unknown fields | A wrong type or extra field in model output is a warning sign we want to see | Pydantic's defaults, which convert `"3"` to `3` and drop unknown fields without a message |
+| 18 | Every fact stores the candidate's exact words and where they came from | The brief requires every claim to be traceable to a CV section or interview answer | Storing only a cleaned-up value |
+| 19 | New facts start as `unconfirmed`; an approved profile may hold only confirmed or denied facts | Nothing becomes true just because it was left out or a model said so | Treating extracted facts as confirmed |
+| 20 | A draft claim must name at least one fact | A claim with no stated evidence is rejected at once. The evidence itself is checked separately | Adding evidence after writing |
+| 21 | Contracts are frozen | A change means a new version, so approvals stay tied to exact data | Editing in place |
+
+## Data contracts
+
+The first contracts are in [schemas.py](backend/app/schemas.py): `JobProfile`, `CandidateProfile` and `CVDraft`, plus the smaller models inside them. They check **shape, not truth**.
+
+Known limits:
+
+- **`jd_analyzer_v2` does not return a `JobProfile`.** The prompt returns `must_have` and `nice_to_have` lists. The contract uses one `requirements` list with IDs, and also needs `responsibilities`. The JD Analyzer work must either convert the reply or add a version 3 prompt.
+- **Facts are not grouped yet.** Nothing links a job title and dates to their employer. This is needed before parsing CVs.
+- **Contact details, page numbers, normalized values and user edits as a source** are not included yet.
+- **Frozen is not complete protection.** A field cannot be reassigned, but Python can still change the lists inside it. Saved approved versions need their own protection.
+- **Links between objects are not checked.** For example, `CVDraft` cannot tell whether a fact ID exists in the profile. That check belongs to the fact-checking work.
+- **A model could return `confirmed`.** The code that receives model output must stop that; only the candidate may confirm a fact.
+
+Still to add with their features: `InterviewDecision`, `VerificationReport`, `ATSReport`, `ChangeLog`, `SessionState` and the API request and response models.
 
 ## Proposed, not built
 

@@ -26,6 +26,18 @@ Run on 31 December 2026 with `FakeLLMClient` in [the Lesson 1.2 notebook](notebo
 | The phrase scanner caught one known attack and missed a reworded one | Phrase matching can only be a supporting layer |
 | The number check rejected an invented "40%" | It covers digits only, not number words or invented skills |
 
+## Lesson 1.3: observations about Pydantic
+
+Run on 31 December 2026 with Pydantic 2.14.4 in [the Lesson 1.3 notebook](notebooks/01_3_pydantic_data_modeling.ipynb). No model was called.
+
+| Observation | What it means |
+|---|---|
+| By default, `"3"` became `3`, `True` became `1`, and an unknown field was dropped without a message | Our contracts turn on strict types and forbid extra fields |
+| `hide_input_in_errors` hid private text in the printed error, but `error.errors()` still contained it | Use `include_input=False` before logging error details |
+| `model_copy(update=...)` accepted a project that ended before it started | Copies are not checked; validate changed data again |
+| All 4 claims in a handwritten draft passed the contract, although 3 were unsupported | Valid shape is not truth |
+| Simple ID and number checks caught 2 of those 3, but missed "Led the team" | Meaning needs an independent fact check |
+
 ## Source notes
 
 | Date | Source | What I learned | Decision affected |
