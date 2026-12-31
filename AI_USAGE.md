@@ -74,6 +74,39 @@ Introduce reusable versioned prompt files, keeping business logic and prompts se
 Run available tests, address missing docstrings from Phase 0, update RESEARCH.md and AI_USAGE.md, and report actual results. Do not implement Lesson 1.3 or the complete LangGraph system yet. Stop for my review.
 ```
 
+### 31 December 2026: Phase 1, Lesson 1.3
+
+- **Tool:** Claude Code in VS Code
+- **Model:** Claude Opus 5.6 (`claude-opus-5-6`)
+- **AI-generated:** the Lesson 1.3 notebook, `backend/app/schemas.py`, 27 test cases and documentation updates
+- **AI-run checks:** all 44 test cases, and temporary copies of the notebook (exercises blank, solved and deliberately wrong). Expected outputs in the notebook were copied from a real run. Lessons 1.1 and 1.2 were also run again
+- **Model API calls made by the project:** none
+- **Student review:** not recorded yet
+
+Prompt:
+
+```text
+Read the project instructions, original instructor brief and existing source files.
+
+Implement Lesson 1.3 only: Pydantic and Data Modeling.
+
+Create notebooks/01_3_pydantic_data_modeling.ipynb.
+
+Teach fundamental and nested Pydantic models, validators, strict validation, serialization and error handling.
+
+Introduce initial data contracts in backend/app/schemas.py.
+
+Use synthetic examples and test successful and invalid inputs.
+
+Demonstrate structurally valid but factually incorrect information.
+
+Include practical exercises, line-by-line explanations and six concept-check questions.
+
+Update project documentation and report actual test results.
+
+Do not call real LLMs, commit changes or proceed to Lesson 1.4 without review.
+```
+
 ## Student review record
 
 Complete this yourself after each phase.
@@ -83,3 +116,4 @@ Complete this yourself after each phase.
 | 0 | | | |
 | 1, Lesson 1.1 | | | |
 | 1, Lesson 1.2 | | | |
+| 1, Lesson 1.3 | | | |

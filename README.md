@@ -2,7 +2,7 @@
 
 A web service that helps a candidate write a CV for a specific job without inventing facts about them.
 
-> **Status: Phase 1, Lesson 1.2.** A health check, the test foundation, two learning notebooks and draft prompt files exist. No AI agents, database, user interface or deployment have been built.
+> **Status: Phase 1, Lesson 1.3.** A health check, the test foundation, three learning notebooks, draft prompt files and the first data contracts exist. No AI agents, database, user interface or deployment have been built.
 >
 > **Public URL:** not deployed yet.
 
@@ -62,6 +62,7 @@ Open a notebook in VS Code with the Python and Jupyter extensions. Choose **Sele
 |---|---|---|
 | [1.1](notebooks/01_1_llm_fundamentals.ipynb) | Requests, responses, tokens, prompts and structured outputs | No |
 | [1.2](notebooks/01_2_prompt_engineering.ipynb) | Prompt design, templates, versions, injection and evaluation | No |
+| [1.3](notebooks/01_3_pydantic_data_modeling.ipynb) | Pydantic models, validators, strict checks, JSON and data contracts | No |
 
 ## Run the server
 
@@ -89,6 +90,7 @@ Git ignores `.env`. Never put a real key in `.env.example`.
 ```text
 backend/app/main.py      creates the app and attaches routes
 backend/app/config.py    reads typed settings
+backend/app/schemas.py   data contracts shared by parts of the app
 backend/app/api/         HTTP routes
 backend/app/llm/         model contract and the fake model used in tests
 backend/app/prompts/     versioned prompt files and their loader

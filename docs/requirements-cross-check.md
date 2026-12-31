@@ -55,7 +55,7 @@ These are project choices, not instructor requirements. They matter if time runs
 |---|---|---|---|
 | 1, 2 | Both paths end to end, never inventing facts | 2-5 | Not started |
 | 3 | At least two agents, one an independent fact checker | 1-3 | Not started |
-| 3 | Routing by input, pause and resume, typed outputs, limits on every loop | 1-3 | Not started; limit settings exist but nothing uses them |
+| 3 | Routing by input, pause and resume, typed outputs, limits on every loop | 1-3 | Started: first typed contracts exist. No routing, pausing or loops yet |
 | 3 | Frontend: chat, profile editing, preview, activity panel, ATS report, change log | 5 | Not started |
 | 3 | Every decision justified in DESIGN.md | All | Started |
 | 4A, 4I, 4J | Session API, correct status codes, Swagger documentation | 4 | Not started; only `/healthz` exists |
@@ -67,7 +67,7 @@ These are project choices, not instructor requirements. They matter if time runs
 | 4H | Input and output guardrails, each proven; private data never logged | 2, 4-6 | Not started |
 | 4K | Backend and frontend at a public URL until marking ends | 7 | Not started |
 | 4L | Traces, p50/p95 latency, tokens, cost and error rate by agent and path | 6 | Not started |
-| 6 | Notebooks, plus tests for routing, loop limits, planted fabrication and rendering | 1-4 | Notebooks 1.1 and 1.2 written; the four required tests not started |
+| 6 | Notebooks, plus tests for routing, loop limits, planted fabrication and rendering | 1-4 | Notebooks 1.1 to 1.3 written; the four required tests not started |
 | 7 | Public repository, `main`, feature branches, regular commits | 0 | Started: GitHub repository, `main` and feature branches exist; one feature branch merged |
 | 8 | Timeouts, retries, async calls, request logging, type hints, docstrings | All | Partly started |
 | 9 | Prompts, chat history, tools and settings disclosed | All | Started in AI_USAGE.md |
