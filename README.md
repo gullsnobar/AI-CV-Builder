@@ -2,7 +2,7 @@
 
 A web service that helps a candidate write a CV for a specific job without inventing facts about them.
 
-> **Status: Phase 1, Lesson 1.1.** A health check, the test foundation and one learning notebook exist. No AI agents, database, user interface or deployment have been built.
+> **Status: Phase 1, Lesson 1.2.** A health check, the test foundation, two learning notebooks and draft prompt files exist. No AI agents, database, user interface or deployment have been built.
 >
 > **Public URL:** not deployed yet.
 
@@ -61,6 +61,7 @@ Open a notebook in VS Code with the Python and Jupyter extensions. Choose **Sele
 | Lesson | Topic | Uses a real model? |
 |---|---|---|
 | [1.1](notebooks/01_1_llm_fundamentals.ipynb) | Requests, responses, tokens, prompts and structured outputs | No |
+| [1.2](notebooks/01_2_prompt_engineering.ipynb) | Prompt design, templates, versions, injection and evaluation | No |
 
 ## Run the server
 
@@ -90,6 +91,7 @@ backend/app/main.py      creates the app and attaches routes
 backend/app/config.py    reads typed settings
 backend/app/api/         HTTP routes
 backend/app/llm/         model contract and the fake model used in tests
+backend/app/prompts/     versioned prompt files and their loader
 tests/unit/              fast tests that need no network
 notebooks/               lessons and experiments
 docs/                    requirements cross-check

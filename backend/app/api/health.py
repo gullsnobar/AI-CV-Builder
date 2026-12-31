@@ -9,6 +9,8 @@ router = APIRouter(tags=["health"])
 
 
 class HealthResponse(BaseModel):
+    """The body returned by the health check."""
+
     status: Literal["ok"] = "ok"
 
 

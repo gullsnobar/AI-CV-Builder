@@ -26,6 +26,10 @@ The settings and fake model client are tested, but no route uses them yet.
 | 10 | `httpx2` for the test client | Starlette, which FastAPI is built on, deprecated `httpx` for this use | Keeping `httpx` and its warning |
 | 11 | Create folders when they get a real file | The repository shows only what exists | Creating the full planned tree now |
 | 12 | Notebook packages in a separate `requirements-notebooks.txt` | The deployed server does not need about 30 extra packages | One file: simpler, but a larger install on the server |
+| 13 | One file per prompt version, such as `jd_analyzer_v2.md`; code must name the version | Results can be traced to exact wording, and prompts can be reviewed without reading Python | Prompts inside Python strings, or one file edited in place |
+| 14 | Python's built-in `string.Template` with `$name` blanks | Prompts contain JSON, whose `{ }` would clash with Python's usual format style | `str.format`: needs every brace doubled. Jinja2: more features than we need, and another package |
+| 15 | Stop if a template value is missing or unexpected | A typo is caught before a model is called | Leaving the blank in the prompt |
+| 16 | `jd_analyzer_v1` and `v2` are drafts until tested with a real model | No evidence yet shows that v2 is better | Choosing v2 because it looks better |
 
 ## Proposed, not built
 
