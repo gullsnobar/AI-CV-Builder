@@ -1,0 +1,28 @@
+# Secrets: ignore every .env file except the safe example
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Frontend (later phase)
+node_modules/
+.next/
+
+# Private inputs: keep real CVs and uploads out of the repository
+/private/
+/uploads/
+
+# Root-level PDFs, such as the instructor brief; PDFs in samples/ are still allowed
+/*.pdf
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
