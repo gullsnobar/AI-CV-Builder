@@ -1,0 +1,30 @@
+# Exact versions installed and tested with Python 3.12.10 on Windows 11.
+
+# --- Direct dependencies: packages this project uses itself ---
+fastapi==0.170.7            # web framework
+uvicorn==0.58.0             # server that runs the FastAPI app
+pydantic==2.14.4            # typed, validated data models
+pydantic-settings==2.16.4   # typed settings from environment variables
+pytest==9.2.0               # test runner
+httpx2==2.18.4              # used by FastAPI's TestClient
+
+# --- Indirect dependencies: needed by the packages above ---
+annotated-doc==0.0.7
+annotated-types==0.9.0
+anyio==4.17.0
+click==8.5.1
+colorama==0.4.6
+h11==0.16.0
+httpcore2==2.18.4
+idna==3.22
+iniconfig==2.3.1
+opentelemetry-api==1.46.2
+packaging==26.4
+pluggy==1.7.0
+pydantic_core==2.50.5
+Pygments==2.21.1
+python-dotenv==1.2.5
+starlette==1.11.2
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
