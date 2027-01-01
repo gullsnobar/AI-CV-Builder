@@ -2,7 +2,7 @@
 
 A web service that helps a candidate write a CV for a specific job without inventing facts about them.
 
-> **Status: Phase 1, Lesson 1.3.** A health check, the test foundation, three learning notebooks, draft prompt files and the first data contracts exist. No AI agents, database, user interface or deployment have been built.
+> **Status: Phase 1, Lesson 1.4.** A health check, four learning notebooks, draft prompt files, the first data contracts, and a model client with bounded retries exist. The client has not yet received a reply from a real model: the first two real requests failed (a timeout, then an overloaded server). No AI agents, database, user interface or deployment have been built.
 >
 > **Public URL:** not deployed yet.
 
@@ -63,6 +63,7 @@ Open a notebook in VS Code with the Python and Jupyter extensions. Choose **Sele
 | [1.1](notebooks/01_1_llm_fundamentals.ipynb) | Requests, responses, tokens, prompts and structured outputs | No |
 | [1.2](notebooks/01_2_prompt_engineering.ipynb) | Prompt design, templates, versions, injection and evaluation | No |
 | [1.3](notebooks/01_3_pydantic_data_modeling.ipynb) | Pydantic models, validators, strict checks, JSON and data contracts | No |
+| [1.4](notebooks/01_4_structured_outputs.ipynb) | Checking replies, bounded retries, failure handling and the real model adapter | No |
 
 ## Run the server
 
@@ -77,13 +78,23 @@ Press `Ctrl+C` to stop the server.
 
 ## Configuration
 
-Phase 0 runs without any configuration. When you need your own settings, copy the example and edit the copy:
+The app runs without any configuration and uses the fake model. When you need your own settings, copy the example and edit the copy:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
 Git ignores `.env`. Never put a real key in `.env.example`.
+
+To prepare a real model later, set these in `.env`. Nothing in the app sends a model request yet.
+
+| Setting | Meaning |
+|---|---|
+| `LLM_PROVIDER` | `fake` or `openai_compatible` |
+| `LLM_BASE_URL` | The provider's address. `.env.example` lists examples |
+| `LLM_MODEL`, `LLM_API_KEY` | The model name and your private key |
+| `LLM_TIMEOUT_SECONDS`, `LLM_MAX_OUTPUT_TOKENS` | Limits for one request |
+| `LLM_MAX_TRANSIENT_RETRIES`, `LLM_MAX_REPAIRS` | Extra tries after a temporary failure, and after a badly formed reply |
 
 ## Project structure
 
@@ -92,8 +103,9 @@ backend/app/main.py      creates the app and attaches routes
 backend/app/config.py    reads typed settings
 backend/app/schemas.py   data contracts shared by parts of the app
 backend/app/api/         HTTP routes
-backend/app/llm/         model contract and the fake model used in tests
+backend/app/llm/         model contract, fake and real clients, reply checks and retries
 backend/app/prompts/     versioned prompt files and their loader
+scripts/                 manual checks; the smoke test sends one real request
 tests/unit/              fast tests that need no network
 notebooks/               lessons and experiments
 docs/                    requirements cross-check

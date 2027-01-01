@@ -6,7 +6,7 @@ uvicorn==0.58.0             # server that runs the FastAPI app
 pydantic==2.14.4            # typed, validated data models
 pydantic-settings==2.16.4   # typed settings from environment variables
 pytest==9.2.0               # test runner
-httpx2==2.18.4              # used by FastAPI's TestClient
+httpx2==2.18.4              # sends model requests; also used by FastAPI's TestClient
 
 # --- Indirect dependencies: needed by the packages above ---
 annotated-doc==0.0.7
