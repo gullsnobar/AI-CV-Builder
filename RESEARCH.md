@@ -1,6 +1,6 @@
 # Research
 
-**Two real requests have been sent. One timed out and one returned HTTP 503 (model overloaded).** No model reply has been received yet. All other findings come from testing our own code with scripted replies. Record measured observations here, with the date, exact model name and notebook used.
+**Three real requests have been sent.** The first two, to `gemini-3.8-flash`, failed (a timeout, then HTTP 503). The third, to `gemini-3.5-flash-lite`, succeeded with a plain prompt. No real reply has been checked against a schema yet. All other findings come from testing our own code with scripted replies. Record measured observations here, with the date, exact model name and notebook used.
 
 ## Questions for Phase 1
 
@@ -95,8 +95,48 @@ What this shows:
 
 - The endpoint answers our requests. This failure was overload on Google's side, not our schema, because no schema was sent.
 - High demand may also explain the first timeout, but that is not proven.
-- Whether the key is accepted, and whether our schema works, is still NOT CONFIRMED. Only a successful reply can show that.
-- The error arrived inside a list, `[{"error": {...}}]`, with a number as its `code`. Our adapter handles the 503 as temporary. However, it looks for "no credit" codes only in the form `{"error": {...}}`, so a used-up Gemini quota would be retried, within the limits, instead of stopping at once. To be fixed when we have seen Gemini's real quota error or its documented format.
+- At this point, whether the key was accepted and whether our schema works were NOT CONFIRMED.
+- The error arrived inside a list, `[{"error": {...}}]`, with a number as its `code`. Our adapter handles the 503 as temporary. However, it looked for "no credit" codes only in the form `{"error": {...}}`. This was fixed after the third request; see below.
+
+## Third real request: first successful reply
+
+Run once on 1 January 2027 at 17:12:49 UTC with the same temporary script. Only the model name changed, for that run only. `.env` still names `gemini-3.8-flash`.
+
+| Item | Result |
+|---|---|
+| Endpoint | `https://generativelanguage.googleapis.com/v1beta/openai/chat/completions` |
+| Model requested, model that answered | `gemini-3.5-flash-lite`, `gemini-3.5-flash-lite` |
+| Prompt | `Reply with OK.` No schema |
+| Time limit and retries | 180 seconds, no retries |
+| Requests sent | 1 |
+| HTTP status | **200** |
+| Model reply | `OK.` |
+| Finish reason | `stop` |
+| Latency | 0.85 s |
+| Tokens | 5 in, 2 out, 7 in total |
+
+What this shows:
+
+- The key, the endpoint and this model work together, and the `max_completion_tokens` setting was accepted.
+- Google's pricing page lists this model as free of charge on the free tier, and the student confirmed the project's tier. The reply itself does not state a tier or a price.
+- One short request says nothing about typical speed or reliability.
+
+Still NOT TESTED: our adapter with a real reply, the `JobProfile` schema, and the quality of the prompt.
+
+## Gemini error handling
+
+Checked with handwritten responses, plus the real 503 body from the second request. Nine of the new test cases failed before the fix, and all pass now.
+
+| Situation | How we recognize it | Action |
+|---|---|---|
+| Short rate limit | HTTP 429 without a quota sign | Temporary: wait and retry |
+| Used-up quota or credit | HTTP 402, a known quota code, or a quota name containing `PerDay` | Permanent: stop |
+| Provider overloaded | HTTP 503 | Temporary: wait and retry |
+
+Limits:
+
+- **The `PerDay` rule is an assumption.** Google's pages give per-minute and daily limits the same status (`RESOURCE_EXHAUSTED`) and do not show a full 429 reply. We have not received a real one. If the rule is wrong, a used-up daily quota is treated as a short rate limit and retried at most twice.
+- OpenAI-style error codes and HTTP 402 come from the providers' documentation.
 
 ## Source notes
 
@@ -108,6 +148,7 @@ What this shows:
 | 1 Jan 2027 | [Google: structured output](https://aistudio.google.com/docs/structured-output) | From an automatic summary of a long page: some schema rules, such as text length, are ignored, and values should be checked by the app | Check every reply ourselves |
 | 1 Jan 2027 | [Google: troubleshooting](https://aistudio.google.com/docs/troubleshooting) | Retry only temporary errors (408, 429, 5xx), with growing waits, random extra time and a limit | Retry rules |
 | 1 Jan 2027 | [Google: pricing](https://aistudio.google.com/docs/pricing) | Free-tier content is used to improve Google's products; paid-tier content is not | Synthetic data only on a free tier |
+| 1 Jan 2027 | [Google: API errors](https://aistudio.google.com/docs/api-errors) and its older `generateContent` version | HTTP 402 means no credit and should not be retried. HTTP 429 covers several limits. No full 429 example is given | Error handling for Gemini |
 | 1 Jan 2027 | [OpenAI: error codes](https://developers.openai.com/api/docs/guides/error-codes) | Status 429 can mean "too fast" or "no credit". Only the first should be retried | Quota errors stop at once |
 | 1 Jan 2027 | [Ollama: OpenAI compatibility](https://docs.ollama.com/openai) | A local server needs no real key. The page does not say whether JSON schemas are enforced | Keys are optional only on this computer |
 

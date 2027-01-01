@@ -142,7 +142,8 @@ Stop for review before Lesson 1.5.
 - **Model:** Claude Opus 5.6 (`claude-opus-5-6`), plus one AI helper agent that read Google's public documentation
 - **AI-generated:** the local `.env` file without a key (not committed), `scripts/llm_smoke_test.py` and documentation updates
 - **Done by the student:** created the API key, entered it in `.env`, confirmed the free tier and approved the request
-- **Model API calls made by the project:** 2, both to `gemini-3.8-flash` and both approved by the student. The first timed out. The second, a plain "Reply with OK.", returned HTTP 503. See RESEARCH.md
+- **Also AI-generated:** the fix for Gemini's error format and 14 more test cases
+- **Model API calls made by the project:** 3, each approved by the student. Two to `gemini-3.8-flash` failed (a timeout, then HTTP 503). One to `gemini-3.5-flash-lite` succeeded. See RESEARCH.md
 - **Student review:** not recorded yet
 
 Prompt for the smoke test:
@@ -188,6 +189,27 @@ Proceed with one additional free-tier Gemini API request.
 If the request succeeds, stop and report the results so we can test structured outputs next.
 
 If it fails, recommend testing `gemini-3.5-flash-lite` or the native Gemini API. Do not send additional requests without my approval.
+```
+
+Prompt for the third request and the error fix:
+
+```text
+Proceed with one controlled Gemini API request using gemini-3.5-flash-lite.
+
+- Confirm the model is available on my free tier.
+- Use the same API key and endpoint.
+- Send only the prompt "Reply with OK."
+- Use a temporary 180-second timeout.
+- Disable automatic retries.
+- Record the actual HTTP status, response, latency and token usage.
+- Never expose my API key.
+- Do not permanently modify the model configuration yet.
+
+Also fix the identified error-handling issue involving Gemini's nested error format. Add unit tests to distinguish temporary rate limits, exhausted quotas and provider overload.
+
+Update RESEARCH.md with actual results and run all automated tests.
+
+Do not send additional API requests, commit, push or start Lesson 1.5 without my approval.
 ```
 
 ## Student review record

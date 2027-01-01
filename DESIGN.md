@@ -66,8 +66,8 @@ agent (later) -> RetryingLLMClient -> OpenAICompatibleClient or FakeLLMClient ->
 | Failure | Error | Action |
 |---|---|---|
 | Reply breaks the schema | `LLMOutputError` | Ask again with the list of problems |
-| Timeout, no connection, HTTP 408, 429 or 5xx | `LLMTransientError` | Wait about 1 s, then 2 s, or as long as the provider asks, up to 20 s |
-| Other HTTP errors, no credit, refusal, cut-off reply, unreadable response | `LLMRequestError` | Stop at once |
+| Timeout, no connection, HTTP 408, short rate limit (429) or 5xx | `LLMTransientError` | Wait about 1 s, then 2 s, or as long as the provider asks, up to 20 s |
+| Other HTTP errors, used-up quota or credit (HTTP 402, and some 429), refusal, cut-off reply, unreadable response | `LLMRequestError` | Stop at once |
 
 When a limit is reached, the error is raised and no partial result is returned. Errors and our log messages contain no prompts, replies or keys. Each successful call logs the model, time and token counts.
 
@@ -75,7 +75,8 @@ When a limit is reached, the error is raised and no partial result is returned. 
 
 Known limits:
 
-- **Not yet proven with a real provider.** Two real requests to Gemini on 1 January 2027 failed: one timed out after 60 seconds, and one plain request returned HTTP 503 because the model was overloaded. Otherwise it has been tested with a pretend connection and a small test server on the development computer. Whether each provider accepts our schema, especially its `$defs` and `pattern` parts, must be tested with a real call. Google calls its OpenAI library support beta.
+- **Not yet proven with a real provider.** On 1 January 2027, two requests to `gemini-3.8-flash` failed (a timeout and an overloaded server). A plain request to `gemini-3.5-flash-lite` succeeded, but without our adapter or a schema. Otherwise it has been tested with a pretend connection and a small test server on the development computer. Whether each provider accepts our schema, especially its `$defs` and `pattern` parts, must be tested with a real call. Google calls its OpenAI library support beta.
+- **Gemini's daily quota is recognized by an assumed name.** Its real quota error has not been seen. If the name differs, the request is retried at most twice before stopping.
 - **A timeout is retried, although the first request may have been processed.** This could be charged twice. It changes no data.
 - **The time limit is per request.** A slow operation can take up to four requests plus the waits. Check this against the hosting time limit.
 - **Quotes are not checked against the job description.** That belongs to the JD Analyzer.

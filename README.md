@@ -2,7 +2,7 @@
 
 A web service that helps a candidate write a CV for a specific job without inventing facts about them.
 
-> **Status: Phase 1, Lesson 1.4.** A health check, four learning notebooks, draft prompt files, the first data contracts, and a model client with bounded retries exist. The client has not yet received a reply from a real model: the first two real requests failed (a timeout, then an overloaded server). No AI agents, database, user interface or deployment have been built.
+> **Status: Phase 1, Lesson 1.4.** A health check, four learning notebooks, draft prompt files, the first data contracts, and a model client with bounded retries exist. Gemini has answered one plain test request, but the client and schemas have not yet been proven with a real reply. No AI agents, database, user interface or deployment have been built.
 >
 > **Public URL:** not deployed yet.
 
