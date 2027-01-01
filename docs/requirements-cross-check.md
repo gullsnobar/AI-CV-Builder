@@ -67,9 +67,9 @@ These are project choices, not instructor requirements. They matter if time runs
 | 4H | Input and output guardrails, each proven; private data never logged | 2, 4-6 | Not started |
 | 4K | Backend and frontend at a public URL until marking ends | 7 | Not started |
 | 4L | Traces, p50/p95 latency, tokens, cost and error rate by agent and path | 6 | Not started |
-| 6 | Notebooks, plus tests for routing, loop limits, planted fabrication and rendering | 1-4 | Notebooks 1.1 to 1.3 written; the four required tests not started |
+| 6 | Notebooks, plus tests for routing, loop limits, planted fabrication and rendering | 1-4 | Notebooks 1.1 to 1.4 written; the four required tests not started |
 | 7 | Public repository, `main`, feature branches, regular commits | 0 | Started: GitHub repository, `main` and feature branches exist; one feature branch merged |
-| 8 | Timeouts, retries, async calls, request logging, type hints, docstrings | All | Partly started |
+| 8 | Timeouts, retries, async calls, request logging, type hints, docstrings | All | Started: model requests have time limits, bounded retries and metadata logs. The first two real requests failed (timeout, then HTTP 503), so a real reply is still untested |
 | 9 | Prompts, chat history, tools and settings disclosed | All | Started in AI_USAGE.md |
 | 10 | Samples, Swagger screenshots, evidence folder, by 5 January 2027 | 4-7 | Not started |
 

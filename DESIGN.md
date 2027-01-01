@@ -35,6 +35,13 @@ The settings and fake model client are tested, but no route uses them yet.
 | 19 | New facts start as `unconfirmed`; an approved profile may hold only confirmed or denied facts | Nothing becomes true just because it was left out or a model said so | Treating extracted facts as confirmed |
 | 20 | A draft claim must name at least one fact | A claim with no stated evidence is rejected at once. The evidence itself is checked separately | Adding evidence after writing |
 | 21 | Contracts are frozen | A change means a new version, so approvals stay tied to exact data | Editing in place |
+| 22 | One adapter for OpenAI-style chat requests, sent with `httpx2` | Gemini, OpenAI and Ollama document this style, so the provider can be chosen after an experiment without new code | One library per provider: more features, but more packages and a choice made too early |
+| 23 | Sort failures into repair, wait or stop | Each needs a different response. Repeating a request with a rejected key cannot help | Retrying every error |
+| 24 | By default, at most 2 waits and 1 repair, so 4 requests per operation | Follows the plan's limit of 2 temporary retries. Starting values, not measured | One shared limit, or no limit |
+| 25 | Send a repair request that lists the problems, but not the rejected reply | The reply is untrusted text and must not enter our instructions | Sending the whole reply back |
+| 26 | Reject JSON with extra words or code fences around it | Cutting JSON out means guessing. How often this happens must be measured | Searching the reply for JSON |
+| 27 | Check replies ourselves even though the schema is sent to the provider | Providers may ignore some schema rules, and Google's guide advises checking values | Trusting the provider |
+| 28 | Require `https` for the provider, except on this computer | Plain `http` would expose the key and the CV text | Allowing any address |
 
 ## Data contracts
 
@@ -42,7 +49,6 @@ The first contracts are in [schemas.py](backend/app/schemas.py): `JobProfile`, `
 
 Known limits:
 
-- **`jd_analyzer_v2` does not return a `JobProfile`.** The prompt returns `must_have` and `nice_to_have` lists. The contract uses one `requirements` list with IDs, and also needs `responsibilities`. The JD Analyzer work must either convert the reply or add a version 3 prompt.
 - **Facts are not grouped yet.** Nothing links a job title and dates to their employer. This is needed before parsing CVs.
 - **Contact details, page numbers, normalized values and user edits as a source** are not included yet.
 - **Frozen is not complete protection.** A field cannot be reassigned, but Python can still change the lists inside it. Saved approved versions need their own protection.
@@ -50,6 +56,30 @@ Known limits:
 - **A model could return `confirmed`.** The code that receives model output must stop that; only the candidate may confirm a fact.
 
 Still to add with their features: `InterviewDecision`, `VerificationReport`, `ATSReport`, `ChangeLog`, `SessionState` and the API request and response models.
+
+## Model requests
+
+```text
+agent (later) -> RetryingLLMClient -> OpenAICompatibleClient or FakeLLMClient -> parse_reply -> typed object
+```
+
+| Failure | Error | Action |
+|---|---|---|
+| Reply breaks the schema | `LLMOutputError` | Ask again with the list of problems |
+| Timeout, no connection, HTTP 408, 429 or 5xx | `LLMTransientError` | Wait about 1 s, then 2 s, or as long as the provider asks, up to 20 s |
+| Other HTTP errors, no credit, refusal, cut-off reply, unreadable response | `LLMRequestError` | Stop at once |
+
+When a limit is reached, the error is raised and no partial result is returned. Errors and our log messages contain no prompts, replies or keys. Each successful call logs the model, time and token counts.
+
+`jd_analyzer_v3` now asks for the `JobProfile` shape. Tests check that its example fits the contract and that it describes every field.
+
+Known limits:
+
+- **Not yet proven with a real provider.** Two real requests to Gemini on 1 January 2027 failed: one timed out after 60 seconds, and one plain request returned HTTP 503 because the model was overloaded. Otherwise it has been tested with a pretend connection and a small test server on the development computer. Whether each provider accepts our schema, especially its `$defs` and `pattern` parts, must be tested with a real call. Google calls its OpenAI library support beta.
+- **A timeout is retried, although the first request may have been processed.** This could be charged twice. It changes no data.
+- **The time limit is per request.** A slow operation can take up to four requests plus the waits. Check this against the hosting time limit.
+- **Quotes are not checked against the job description.** That belongs to the JD Analyzer.
+- **Token counts are only logged.** Cost reports need them in a saved form.
 
 ## Proposed, not built
 
@@ -62,7 +92,7 @@ Still to add with their features: `InterviewDecision`, `VerificationReport`, `AT
 ## Open questions
 
 - Two points in the instructor's brief are unclear. See Q1 and Q2 in the [requirements cross-check](docs/requirements-cross-check.md), which also lists details the plan misses.
-- Which model provider and model will be used? To be decided from a Phase 1 experiment.
+- Which model provider and model will be used? The adapter is ready, but the choice needs a Phase 1 experiment that the student approves.
 - Which library will extract PDF text? PyMuPDF's license must be reviewed first; pypdf is the alternative.
 - Where will the app be hosted, and what budget is approved?
 

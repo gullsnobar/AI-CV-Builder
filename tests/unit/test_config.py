@@ -45,3 +45,11 @@ def test_negative_rewrite_limit_is_rejected(monkeypatch):
 
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_unknown_provider_is_rejected(monkeypatch):
+    """A misspelled provider stops the app instead of choosing another one."""
+    monkeypatch.setenv("LLM_PROVIDER", "opneai")
+
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)

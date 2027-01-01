@@ -107,6 +107,89 @@ Update project documentation and report actual test results.
 Do not call real LLMs, commit changes or proceed to Lesson 1.4 without review.
 ```
 
+### 1 January 2027: Phase 1, Lesson 1.4
+
+- **Tool:** Claude Code in VS Code
+- **Model:** Claude Opus 5.6 (`claude-opus-5-6`), plus two AI helper agents that read public provider documentation
+- **AI-generated:** the Lesson 1.4 notebook, the reply checker, retry client, real model adapter and client factory in `backend/app/llm/`, two prompt files, 79 test cases and documentation updates
+- **AI-run checks:** all 123 test cases, 14 deliberate faults in temporary copies, a test server on the same computer, and temporary copies of the notebook (exercises blank, solved and deliberately wrong). Expected outputs in the notebook were copied from a real run. Lessons 1.1 to 1.3 were also run again
+- **Model API calls made by the project:** none
+- **Student review:** not recorded yet
+
+Prompt:
+
+```text
+Create the Lesson 1.4 notebook.
+
+Implement reusable structured-output handling.
+
+Align the JD Analyzer prompt with its Pydantic schema.
+
+Implement bounded retries and failure handling.
+
+Prepare the configurable real LLM adapter.
+
+Add tests for valid and invalid responses.
+
+Update documentation with actual results.
+
+Stop for review before Lesson 1.5.
+```
+
+### 1 January 2027: Gemini setup and smoke test
+
+- **Tool:** Claude Code in VS Code
+- **Model:** Claude Opus 5.6 (`claude-opus-5-6`), plus one AI helper agent that read Google's public documentation
+- **AI-generated:** the local `.env` file without a key (not committed), `scripts/llm_smoke_test.py` and documentation updates
+- **Done by the student:** created the API key, entered it in `.env`, confirmed the free tier and approved the request
+- **Model API calls made by the project:** 2, both to `gemini-3.8-flash` and both approved by the student. The first timed out. The second, a plain "Reply with OK.", returned HTTP 503. See RESEARCH.md
+- **Student review:** not recorded yet
+
+Prompt for the smoke test:
+
+```text
+My Gemini API key is configured successfully in the local .env file.
+
+Perform one small real Gemini API smoke test using the existing LLM adapter.
+
+Verify model and endpoint compatibility.
+
+Use synthetic data only.
+
+Extract two skills from a short job description.
+
+Validate the output with Pydantic.
+
+Record actual latency, tokens and validation results.
+
+Disable retries for this test.
+
+Never expose my API key or make paid calls.
+
+Explain the complete request-response lifecycle.
+
+Do not start Lesson 1.5, commit or push yet. Stop after the smoke test and report the results.
+```
+
+Prompt for the second request:
+
+```text
+Proceed with one additional free-tier Gemini API request.
+
+- Use the existing `gemini-3.8-flash` model.
+- Use a simple prompt: "Reply with OK."
+- Temporarily increase the timeout to 180 seconds.
+- Do not include the JobProfile schema.
+- Disable all automatic retries.
+- Record the actual response, HTTP status, latency and token usage, if available.
+- Never expose my API key.
+- Update RESEARCH.md with the actual results.
+
+If the request succeeds, stop and report the results so we can test structured outputs next.
+
+If it fails, recommend testing `gemini-3.5-flash-lite` or the native Gemini API. Do not send additional requests without my approval.
+```
+
 ## Student review record
 
 Complete this yourself after each phase.
@@ -117,3 +200,4 @@ Complete this yourself after each phase.
 | 1, Lesson 1.1 | | | |
 | 1, Lesson 1.2 | | | |
 | 1, Lesson 1.3 | | | |
+| 1, Lesson 1.4 | | | |

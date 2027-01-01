@@ -15,3 +15,5 @@ Each file holds the trusted instructions for one task. The file name gives the t
 |---|---|---|
 | `jd_analyzer_v1` | Deliberately basic, for comparison in Lesson 1.2 | NOT RUN |
 | `jd_analyzer_v2` | Adds source rules, field definitions, "not_stated", evidence quotes, output limits and one example | NOT RUN |
+| `jd_analyzer_v3` | Returns the `JobProfile` shape: one requirements list with IDs and priorities, plus responsibilities | NOT RUN |
+| `repair_output_v1` | Added to the instructions after a reply that breaks the schema | NOT RUN |
