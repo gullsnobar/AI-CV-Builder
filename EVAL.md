@@ -2,6 +2,10 @@
 
 > **No evaluation has been run.** Every result below is marked NOT RUN until it is measured. Passing unit tests does not measure CV quality or truthfulness.
 
+## First component test
+
+The JD Analyzer was tried once on four synthetic texts with a real model on 1 January 2027. See [RESEARCH.md](RESEARCH.md). This is not part of the evaluation below, which needs complete CVs.
+
 ## Results
 
 | Metric | Single agent | Multi-agent |

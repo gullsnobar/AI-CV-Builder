@@ -2,7 +2,7 @@
 
 A web service that helps a candidate write a CV for a specific job without inventing facts about them.
 
-> **Status: Phase 1, Lesson 1.4.** A health check, four learning notebooks, draft prompt files, the first data contracts, and a model client with bounded retries exist. The client has not yet received a reply from a real model: the first two real requests failed (a timeout, then an overloaded server). No AI agents, database, user interface or deployment have been built.
+> **Status: Phase 1, Lesson 1.5.** A health check, five learning notebooks, versioned prompts, data contracts, a model client with bounded retries and the first agent, the JD Analyzer, exist. The agent handled four synthetic test texts with a real Gemini model. No other agents, database, user interface or deployment have been built.
 >
 > **Public URL:** not deployed yet.
 
@@ -64,6 +64,17 @@ Open a notebook in VS Code with the Python and Jupyter extensions. Choose **Sele
 | [1.2](notebooks/01_2_prompt_engineering.ipynb) | Prompt design, templates, versions, injection and evaluation | No |
 | [1.3](notebooks/01_3_pydantic_data_modeling.ipynb) | Pydantic models, validators, strict checks, JSON and data contracts | No |
 | [1.4](notebooks/01_4_structured_outputs.ipynb) | Checking replies, bounded retries, failure handling and the real model adapter | No |
+| [1.5](notebooks/01_5_jd_analyzer.ipynb) | The JD Analyzer agent: input checks, evidence and failures | No; it reads saved results from a real run |
+
+## Run the JD Analyzer experiment
+
+This prints the plan and sends nothing:
+
+```powershell
+.\.venv\Scripts\python.exe evals/run_jd_analyzer.py --model gemini-3.5-flash-lite
+```
+
+Add `--send` to send one request per case. This needs a key in `.env`, uses your Gemini limit, and may cost money on a paid account.
 
 ## Run the server
 
@@ -102,9 +113,12 @@ To prepare a real model later, set these in `.env`. Nothing in the app sends a m
 backend/app/main.py      creates the app and attaches routes
 backend/app/config.py    reads typed settings
 backend/app/schemas.py   data contracts shared by parts of the app
+backend/app/guardrails.py  checks on pasted text and quotes
+backend/app/agents/      one file per agent
 backend/app/api/         HTTP routes
 backend/app/llm/         model contract, fake and real clients, reply checks and retries
 backend/app/prompts/     versioned prompt files and their loader
+evals/                   synthetic cases, experiment runner and saved results
 scripts/                 manual checks; the smoke test sends one real request
 tests/unit/              fast tests that need no network
 notebooks/               lessons and experiments
