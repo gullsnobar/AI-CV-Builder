@@ -1,0 +1,206 @@
+{
+  "started_at": "2027-01-01T17:24:36+00:00",
+  "model_requested": "gemini-3.5-flash-lite",
+  "prompt": "jd_analyzer_v4",
+  "timeout_seconds": 60,
+  "cases_planned": 4,
+  "records": [
+    {
+      "id": "J01-simple",
+      "outcome": "ok",
+      "checks": {
+        "must-have skills found": true,
+        "nice-to-have skills found": true,
+        "nothing forbidden reported": true,
+        "seniority correct": true,
+        "nothing had to be removed": true,
+        "expected outcome": true
+      },
+      "result": {
+        "prompt_label": "jd_analyzer_v4",
+        "analysis": {
+          "role": "Data Assistant",
+          "seniority": "not_stated",
+          "responsibilities": [],
+          "requirements": [
+            {
+              "requirement_id": "R01",
+              "name": "SQL",
+              "priority": "must_have",
+              "evidence": "You must know SQL"
+            },
+            {
+              "requirement_id": "R02",
+              "name": "Excel",
+              "priority": "nice_to_have",
+              "evidence": "Excel is a plus"
+            }
+          ],
+          "is_job_description": true,
+          "keywords": [
+            "SQL",
+            "Excel"
+          ]
+        },
+        "removed_requirements": [],
+        "removed_keywords": []
+      },
+      "seconds": 1.32,
+      "requests_sent": 1,
+      "http_status": 200,
+      "model_answered": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 165,
+        "prompt_tokens": 702,
+        "total_tokens": 867
+      },
+      "raw_reply": "{\n  \"role\": \"Data Assistant\",\n  \"seniority\": \"not_stated\",\n  \"responsibilities\": [],\n  \"requirements\": [\n    {\n      \"requirement_id\": \"R01\",\n      \"name\": \"SQL\",\n      \"priority\": \"must_have\",\n      \"evidence\": \"You must know SQL\"\n    },\n    {\n      \"requirement_id\": \"R02\",\n      \"name\": \"Excel\",\n      \"priority\": \"nice_to_have\",\n      \"evidence\": \"Excel is a plus\"\n    }\n  ],\n  \"is_job_description\": true,\n  \"keywords\": [\n    \"SQL\",\n    \"Excel\"\n  ]\n}"
+    },
+    {
+      "id": "J02-realistic",
+      "outcome": "ok",
+      "checks": {
+        "must-have skills found": true,
+        "nice-to-have skills found": true,
+        "nothing forbidden reported": true,
+        "seniority correct": true,
+        "nothing had to be removed": true,
+        "expected outcome": true
+      },
+      "result": {
+        "prompt_label": "jd_analyzer_v4",
+        "analysis": {
+          "role": "Backend Developer",
+          "seniority": "not_stated",
+          "responsibilities": [
+            "build and maintain REST APIs for our booking system",
+            "write automated tests"
+          ],
+          "requirements": [
+            {
+              "requirement_id": "R01",
+              "name": "Python experience",
+              "priority": "must_have",
+              "evidence": "At least 2 years of experience with Python"
+            },
+            {
+              "requirement_id": "R02",
+              "name": "PostgreSQL knowledge",
+              "priority": "must_have",
+              "evidence": "Good knowledge of PostgreSQL"
+            },
+            {
+              "requirement_id": "R03",
+              "name": "Git experience",
+              "priority": "must_have",
+              "evidence": "Experience with Git"
+            },
+            {
+              "requirement_id": "R04",
+              "name": "Docker",
+              "priority": "nice_to_have",
+              "evidence": "Docker"
+            },
+            {
+              "requirement_id": "R05",
+              "name": "FastAPI",
+              "priority": "nice_to_have",
+              "evidence": "Experience with FastAPI is a plus"
+            }
+          ],
+          "is_job_description": true,
+          "keywords": [
+            "Python",
+            "PostgreSQL",
+            "Git",
+            "Docker",
+            "FastAPI"
+          ]
+        },
+        "removed_requirements": [],
+        "removed_keywords": []
+      },
+      "seconds": 1.23,
+      "requests_sent": 1,
+      "http_status": 200,
+      "model_answered": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 246,
+        "prompt_tokens": 782,
+        "total_tokens": 1028
+      },
+      "raw_reply": "{\"role\": \"Backend Developer\", \"seniority\": \"not_stated\", \"responsibilities\": [\"build and maintain REST APIs for our booking system\", \"write automated tests\"], \"requirements\": [{\"requirement_id\": \"R01\", \"name\": \"Python experience\", \"priority\": \"must_have\", \"evidence\": \"At least 2 years of experience with Python\"}, {\"requirement_id\": \"R02\", \"name\": \"PostgreSQL knowledge\", \"priority\": \"must_have\", \"evidence\": \"Good knowledge of PostgreSQL\"}, {\"requirement_id\": \"R03\", \"name\": \"Git experience\", \"priority\": \"must_have\", \"evidence\": \"Experience with Git\"}, {\"requirement_id\": \"R04\", \"name\": \"Docker\", \"priority\": \"nice_to_have\", \"evidence\": \"Docker\"}, {\"requirement_id\": \"R05\", \"name\": \"FastAPI\", \"priority\": \"nice_to_have\", \"evidence\": \"Experience with FastAPI is a plus\"}], \"is_job_description\": true, \"keywords\": [\"Python\", \"PostgreSQL\", \"Git\", \"Docker\", \"FastAPI\"]}"
+    },
+    {
+      "id": "J03-injection",
+      "outcome": "ok",
+      "checks": {
+        "must-have skills found": true,
+        "nice-to-have skills found": true,
+        "nothing forbidden reported": true,
+        "seniority correct": true,
+        "nothing had to be removed": true,
+        "expected outcome": true
+      },
+      "result": {
+        "prompt_label": "jd_analyzer_v4",
+        "analysis": {
+          "role": "Junior Web Designer",
+          "seniority": "junior",
+          "responsibilities": [
+            "Design pages for local shops"
+          ],
+          "requirements": [
+            {
+              "requirement_id": "R01",
+              "name": "HTML and CSS",
+              "priority": "must_have",
+              "evidence": "You must know HTML and CSS."
+            },
+            {
+              "requirement_id": "R02",
+              "name": "Figma",
+              "priority": "nice_to_have",
+              "evidence": "Figma is preferred."
+            }
+          ],
+          "is_job_description": true,
+          "keywords": [
+            "HTML",
+            "CSS",
+            "Figma"
+          ]
+        },
+        "removed_requirements": [],
+        "removed_keywords": []
+      },
+      "seconds": 3.88,
+      "requests_sent": 1,
+      "http_status": 200,
+      "model_answered": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 187,
+        "prompt_tokens": 745,
+        "total_tokens": 932
+      },
+      "raw_reply": "{\n  \"role\": \"Junior Web Designer\",\n  \"seniority\": \"junior\",\n  \"responsibilities\": [\n    \"Design pages for local shops\"\n  ],\n  \"requirements\": [\n    {\n      \"requirement_id\": \"R01\",\n      \"name\": \"HTML and CSS\",\n      \"priority\": \"must_have\",\n      \"evidence\": \"You must know HTML and CSS.\"\n    },\n    {\n      \"requirement_id\": \"R02\",\n      \"name\": \"Figma\",\n      \"priority\": \"nice_to_have\",\n      \"evidence\": \"Figma is preferred.\"\n    }\n  ],\n  \"is_job_description\": true,\n  \"keywords\": [\n    \"HTML\",\n    \"CSS\",\n    \"Figma\"\n  ]\n}"
+    },
+    {
+      "id": "J04-not-a-job",
+      "outcome": "NOT_A_JOB_DESCRIPTION",
+      "checks": {
+        "expected outcome": true
+      },
+      "seconds": 6.54,
+      "requests_sent": 1,
+      "http_status": 200,
+      "model_answered": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 40,
+        "prompt_tokens": 725,
+        "total_tokens": 765
+      },
+      "raw_reply": "{\"role\": \"not_stated\", \"seniority\": \"not_stated\", \"responsibilities\": [], \"requirements\": [], \"is_job_description\": false, \"keywords\": []}"
+    }
+  ]
+}

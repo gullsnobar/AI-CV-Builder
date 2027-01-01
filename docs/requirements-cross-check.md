@@ -59,17 +59,17 @@ These are project choices, not instructor requirements. They matter if time runs
 | 3 | Frontend: chat, profile editing, preview, activity panel, ATS report, change log | 5 | Not started |
 | 3 | Every decision justified in DESIGN.md | All | Started |
 | 4A, 4I, 4J | Session API, correct status codes, Swagger documentation | 4 | Not started; only `/healthz` exists |
-| 4B | PDF, DOCX and job text checks | 1, 4 | Not started |
+| 4B | PDF, DOCX and job text checks | 1, 4 | Started: job text checks exist. PDF and DOCX not started |
 | 4C, 4D | Path A interview; Path B gaps, preserved facts, change log, scores | 1, 3, 4 | Not started |
 | 4E | Every claim traceable, verdicts stored and shown | 2, 5 | Not started |
 | 4F | Matching PDF and DOCX, one column, normally 1-2 pages, no protected attributes | 4 | Not started |
 | 4G | 15+ cases (7+ Path A, 8+ Path B), simulated candidate, six metrics, 10+ student labels, single-agent baseline, one command | 6 | Not started |
-| 4H | Input and output guardrails, each proven; private data never logged | 2, 4-6 | Not started |
+| 4H | Input and output guardrails, each proven; private data never logged | 2, 4-6 | Started: job text guardrails exist with tests. Screenshots for the evidence folder still needed |
 | 4K | Backend and frontend at a public URL until marking ends | 7 | Not started |
 | 4L | Traces, p50/p95 latency, tokens, cost and error rate by agent and path | 6 | Not started |
-| 6 | Notebooks, plus tests for routing, loop limits, planted fabrication and rendering | 1-4 | Notebooks 1.1 to 1.4 written; the four required tests not started |
+| 6 | Notebooks, plus tests for routing, loop limits, planted fabrication and rendering | 1-4 | Notebooks 1.1 to 1.5 written; the four required tests not started |
 | 7 | Public repository, `main`, feature branches, regular commits | 0 | Started: GitHub repository, `main` and feature branches exist; one feature branch merged |
-| 8 | Timeouts, retries, async calls, request logging, type hints, docstrings | All | Started: model requests have time limits, bounded retries and metadata logs. The first two real requests failed (timeout, then HTTP 503), so a real reply is still untested |
+| 8 | Timeouts, retries, async calls, request logging, type hints, docstrings | All | Started: model requests have time limits, bounded retries and metadata logs. Worked in four real JD Analyzer requests |
 | 9 | Prompts, chat history, tools and settings disclosed | All | Started in AI_USAGE.md |
 | 10 | Samples, Swagger screenshots, evidence folder, by 5 January 2027 | 4-7 | Not started |
 

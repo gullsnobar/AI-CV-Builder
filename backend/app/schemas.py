@@ -83,6 +83,26 @@ class JobProfile(Contract):
         return value
 
 
+class JobAnalysis(JobProfile):
+    """What the JD Analyzer asks the model for: a JobProfile plus two extra answers."""
+
+    is_job_description: bool
+    keywords: list[NonEmptyText]
+
+
+class CheckedJobAnalysis(Contract):
+    """The JD Analyzer's result after its quotes and keywords were checked in code.
+
+    `analysis` keeps only items found in the job text. Removed items are listed, so
+    nothing disappears without a trace.
+    """
+
+    prompt_label: NonEmptyText
+    analysis: JobAnalysis
+    removed_requirements: list[JobRequirement]
+    removed_keywords: list[NonEmptyText]
+
+
 # --- The candidate ---
 
 

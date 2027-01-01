@@ -42,6 +42,10 @@ The settings and fake model client are tested, but no route uses them yet.
 | 26 | Reject JSON with extra words or code fences around it | Cutting JSON out means guessing. How often this happens must be measured | Searching the reply for JSON |
 | 27 | Check replies ourselves even though the schema is sent to the provider | Providers may ignore some schema rules, and Google's guide advises checking values | Trusting the provider |
 | 28 | Require `https` for the provider, except on this computer | Plain `http` would expose the key and the CV text | Allowing any address |
+| 29 | The model only reads the text. Input limits, quotes and keywords are checked in code | Code gives the same answer every time and costs nothing | Asking the model to check its own answer |
+| 30 | Remove requirements without a real quote, and report them | One bad item should not lose the whole analysis, but nothing should vanish unseen | Failing the whole request, or asking again at extra cost |
+| 31 | Reject text that is not a job description with a separate error from model failures | The user needs to know whether to change the text or try later | One general error |
+| 32 | `JobAnalysis` adds `keywords` and `is_job_description` to `JobProfile` | The instructor's brief requires ATS keywords and a check that the text is a job description | Changing `JobProfile`, which earlier lessons use |
 
 ## Data contracts
 
@@ -57,17 +61,46 @@ Known limits:
 
 Still to add with their features: `InterviewDecision`, `VerificationReport`, `ATSReport`, `ChangeLog`, `SessionState` and the API request and response models.
 
+## JD Analyzer
+
+```text
+pasted text -> check_job_text -> model (jd_analyzer_v4) -> check shape -> is it a job? -> check quotes -> CheckedJobAnalysis
+```
+
+- **Input:** pasted text. **Output:** `CheckedJobAnalysis`. **Tools:** none.
+- **Stops:** after one model operation. The retry client limits the number of requests.
+- **Model:** tested with `gemini-3.5-flash-lite` only. The final choice is still open.
+
+| Check | Limit or rule | Error |
+|---|---|---|
+| Empty, or only invisible characters | | `JOB_TEXT_EMPTY` |
+| Too short, too long | 50 to 30,000 characters. 30,000 is the plan's limit. 50 only blocks text too short to describe a job | `JOB_TEXT_TOO_SHORT`, `JOB_TEXT_TOO_LONG` |
+| Not readable text | At least half of the visible characters must be letters | `JOB_TEXT_NOT_TEXT` |
+| Not a job description | The model decides | `NOT_A_JOB_DESCRIPTION` |
+| No requirements found | | `NO_REQUIREMENTS_FOUND` |
+| All quotes invented, or the model failed | | `LLMError` |
+
+Invisible characters are removed first, because they can hide instructions.
+
+Known limits:
+
+- **A real quote is not proof.** If the model obeys a hidden instruction, the attacker's sentence is a real quote. Job requirements must therefore never become candidate facts.
+- **Role, seniority, responsibilities and priority are not checked in code.**
+- **Two skills can be joined in one requirement**, as in `HTML and CSS`. This must be solved before ATS scoring.
+- **An altered quote is removed even when the requirement is real.** The removed list makes this visible.
+- **No API route uses the agent yet.**
+
 ## Model requests
 
 ```text
-agent (later) -> RetryingLLMClient -> OpenAICompatibleClient or FakeLLMClient -> parse_reply -> typed object
+agent -> RetryingLLMClient -> OpenAICompatibleClient or FakeLLMClient -> parse_reply -> typed object
 ```
 
 | Failure | Error | Action |
 |---|---|---|
 | Reply breaks the schema | `LLMOutputError` | Ask again with the list of problems |
-| Timeout, no connection, HTTP 408, 429 or 5xx | `LLMTransientError` | Wait about 1 s, then 2 s, or as long as the provider asks, up to 20 s |
-| Other HTTP errors, no credit, refusal, cut-off reply, unreadable response | `LLMRequestError` | Stop at once |
+| Timeout, no connection, HTTP 408, short rate limit (429) or 5xx | `LLMTransientError` | Wait about 1 s, then 2 s, or as long as the provider asks, up to 20 s |
+| Other HTTP errors, used-up quota or credit (HTTP 402, and some 429), refusal, cut-off reply, unreadable response | `LLMRequestError` | Stop at once |
 
 When a limit is reached, the error is raised and no partial result is returned. Errors and our log messages contain no prompts, replies or keys. Each successful call logs the model, time and token counts.
 
@@ -75,15 +108,15 @@ When a limit is reached, the error is raised and no partial result is returned. 
 
 Known limits:
 
-- **Not yet proven with a real provider.** Two real requests to Gemini on 1 January 2027 failed: one timed out after 60 seconds, and one plain request returned HTTP 503 because the model was overloaded. Otherwise it has been tested with a pretend connection and a small test server on the development computer. Whether each provider accepts our schema, especially its `$defs` and `pattern` parts, must be tested with a real call. Google calls its OpenAI library support beta.
+- **Little tested with a real provider.** On 1 January 2027, two requests to `gemini-3.8-flash` failed (a timeout and an overloaded server). A plain request and then four JD Analyzer requests to `gemini-3.5-flash-lite` succeeded, with our adapter and schema in the last four. Otherwise it has been tested with a pretend connection and a small test server on the development computer. Gemini accepted our schema with `$defs` and `pattern`. Other providers must be tested. Google calls its OpenAI library support beta.
+- **Gemini's daily quota is recognized by an assumed name.** Its real quota error has not been seen. If the name differs, the request is retried at most twice before stopping.
 - **A timeout is retried, although the first request may have been processed.** This could be charged twice. It changes no data.
 - **The time limit is per request.** A slow operation can take up to four requests plus the waits. Check this against the hosting time limit.
-- **Quotes are not checked against the job description.** That belongs to the JD Analyzer.
 - **Token counts are only logged.** Cost reports need them in a saved form.
 
 ## Proposed, not built
 
-- **Agents:** JD Analyzer, CV Parser, Interviewer, CV Writer and Fact-Checker
+- **Agents:** CV Parser, Interviewer, CV Writer and Fact-Checker
 - **Orchestration:** LangGraph
 - **Storage:** PostgreSQL
 - **Frontend:** Next.js, with simple HTML as the fallback
